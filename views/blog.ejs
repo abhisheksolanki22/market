@@ -1,0 +1,39 @@
+<%- include('common/header') %>
+
+    <section id="blog">
+        <div class="blog">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="home-link">
+                            <a href="/">Home</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <% blogDatas.forEach((blogData) => { %>
+                        <div class="col-xxl-6 col-lg-6 col-md-6 col-sm-12 col-xx-12">
+                            <div class="blog-box">
+                                <a href="/blog">
+                                    <div class="blog-box-img"> 
+                                        <img src="/admin/upload_images/<%= blogData.blogImage %>" alt="">
+                                    </div>
+                                    <div class="blog-box-text">
+                                        <h1><%= blogData.title %> </h1>
+                                        <p><%= blogData.content %></p>
+                                        <div class="blog-box-text-bottom">
+                                            <box-icon class="blog-box-user" name='user'></box-icon>
+                                            <h3><label>Post by:</label> SpMarket </h3>
+                                        </div>
+                                        <a href="/blog_detail">> Read More</a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('common/footer') %>

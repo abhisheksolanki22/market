@@ -1,0 +1,67 @@
+<%- include('admin-common/admin-header') %>
+
+<div class="message">
+    <% if(message){ %>
+        <div class="alert alert-<%= message.type %> alert-dismissible fade show" role="alert">
+          <div class="container message-gap">
+            <strong>
+              <%= message.type %>: 
+            </strong>
+             <%= message.message%>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        </div>
+        <% } %>
+</div>
+
+<div class="admin-blogs">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 admin-blog-add-btn">
+                <a href="/add_blog">Add Blog</a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <!-- <th scope="col">Image</th> -->
+                        <th scope="col">Image</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Content</th>
+                        <th scope="col">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        <% blogDatas.forEach(function(blogData, index) { %>
+                            <tr>
+                                <th scope="row"><%= index+1 %></th>
+                                <td>
+                                    <% if(blogData.blogImage){ %>
+                                        <img src="../admin/upload_images/<%= blogData.blogImage %>" style="width: 100px; height: 100px;" alt="">
+                                    <% }else{ %>
+                                        <img src="../images/about-img.jpg" style="width: 100px; height: 100px;" alt="">
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <%= blogData.title %>
+                                </td>
+                                <td>
+                                    <%= blogData.content.substring(0, 100) %>...
+                                </td>
+                                <td>
+                                    <a href="/edit_blog/<%= blogData._id %>" class="edit-btn">Edit</a>
+                                    <a href="/delete_blog/<%= blogData._id %>" class="delete-btn">Delete</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                  </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('admin-common/admin-footer') %>
